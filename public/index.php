@@ -19,7 +19,7 @@ $activeNav = 'home';
     <div class="azaan-card">
       <div class="azaan-head">
         <strong><?= htmlspecialchars(t('azaan.title')) ?></strong>
-        <?php if ($az): ?><span><?= htmlspecialchars($az['date']) ?><?= $az['hijri'] ? ' | ' . htmlspecialchars($az['hijri']) : '' ?></span><?php endif; ?>
+        <?php if ($az): ?><span><?= htmlspecialchars(azaan_dates($az)) ?></span><?php endif; ?>
       </div>
       <?php if ($az): ?>
         <ul class="azaan-times">

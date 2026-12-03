@@ -3,7 +3,7 @@ function azaan_today(): ?array
 {
     $now = new DateTime('now', new DateTimeZone('Asia/Yangon'));
     $d = $now->format('d-m-Y');
-    $cache = sys_get_temp_dir() . '/mm_azaan_' . $d . '.json';
+    $cache = sys_get_temp_dir() . '/mm_azaan_v2_' . $d . '.json';
 
     if (is_file($cache)) {
         $saved = json_decode((string) file_get_contents($cache), true);
@@ -23,17 +23,32 @@ function azaan_today(): ?array
     }
 
     $tm = $t['data']['timings'];
-    $hijri = '';
-    if (isset($h['data']['hijri'])) {
+    $out = [
+        'w' => (int) $now->format('w'),
+        'd' => (int) $now->format('j'),
+        'm' => (int) $now->format('n'),
+        'y' => (int) $now->format('Y'),
+        'times' => [],
+    ];
+    if (isset($h['data']['hijri']['month']['number'])) {
         $x = $h['data']['hijri'];
-        $hijri = $x['day'] . ' ' . $x['month']['en'] . ' ' . $x['year'] . ' AH';
+        $out['hd'] = (int) $x['day'];
+        $out['hm'] = (int) $x['month']['number'];
+        $out['hy'] = (int) $x['year'];
     }
-
-    $out = ['date' => $now->format('l, j F Y'), 'hijri' => $hijri, 'times' => []];
-    foreach (['Fajr' => 'Fajr', 'Sunrise' => 'Sunrise', 'Dhuhr' => 'Dhuhr', 'Maghrib' => 'Maghrib', 'Isha' => 'Isha'] as $key => $label) {
-        $out['times'][$label] = substr($tm[$key], 0, 5);
+    foreach (['Fajr', 'Sunrise', 'Dhuhr', 'Maghrib', 'Isha'] as $key) {
+        $out['times'][$key] = substr($tm[$key], 0, 5);
     }
 
     @file_put_contents($cache, json_encode($out));
     return $out;
+}
+
+function azaan_dates(array $az): string
+{
+    $s = t('weekday.' . $az['w']) . ', ' . $az['d'] . ' ' . t('month.' . $az['m']) . ' ' . $az['y'];
+    if (!empty($az['hm'])) {
+        $s .= ' | ' . $az['hd'] . ' ' . t('hijri.' . $az['hm']) . ' ' . $az['hy'] . ' ' . t('hijri.era');
+    }
+    return $s;
 }
