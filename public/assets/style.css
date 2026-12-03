@@ -92,3 +92,5 @@ main { min-height: 60vh; }
 .topbar .wrap { justify-content: flex-end; }
 html[lang="my"] body { line-height: 1.9; }
 html[lang="my"] .brand-text strong { line-height: 1.5; }
+.notfound { padding: 72px 0 40px; }
+.notfound p { max-width: 54ch; margin: 0 0 24px; color: var(--muted); }

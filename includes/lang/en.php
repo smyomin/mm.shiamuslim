@@ -78,4 +78,7 @@ return [
     'hijri.11'  => "Dhu al-Qi'dah",
     'hijri.12'  => 'Dhu al-Hijjah',
     'hijri.era' => 'AH',
+'error.404.title' => 'Page not found',
+    'error.404.text'  => 'The page you are looking for may have moved or no longer exists.',
+    'error.back'      => 'Back to the home page',
 ];
