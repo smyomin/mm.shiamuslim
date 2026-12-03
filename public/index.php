@@ -13,4 +13,24 @@ require __DIR__ . '/../includes/header.php';
     </div>
   </div>
 </section>
+<?php require __DIR__ . '/../includes/azaan.php'; $az = azaan_today(); ?>
+<section class="azaan">
+  <div class="wrap">
+    <div class="azaan-card">
+      <div class="azaan-head">
+        <strong>Prayer times, Yangon</strong>
+        <?php if ($az): ?><span><?= htmlspecialchars($az['date']) ?><?= $az['hijri'] ? ' | ' . htmlspecialchars($az['hijri']) : '' ?></span><?php endif; ?>
+      </div>
+      <?php if ($az): ?>
+        <ul class="azaan-times">
+          <?php foreach ($az['times'] as $label => $time): ?>
+            <li><span><?= $label ?></span><b><?= htmlspecialchars($time) ?></b></li>
+          <?php endforeach; ?>
+        </ul>
+      <?php else: ?>
+        <p class="azaan-note">Prayer times are temporarily unavailable. Please check again soon.</p>
+      <?php endif; ?>
+    </div>
+  </div>
+</section>
 <?php require __DIR__ . '/../includes/footer.php'; ?>

@@ -63,3 +63,12 @@ main { min-height: 60vh; }
 .btn-line { border: 1px solid rgba(255,255,255,.55); color: #fff; }
 .btn-line:hover { background: rgba(255,255,255,.1); }
 @media (min-width: 900px) { .hero { padding: 88px 0 96px; } }
+.azaan { margin-top: -32px; position: relative; }
+.azaan-card { background: #fff; border: 1px solid var(--line); border-top: 3px solid var(--gold); border-radius: 12px; padding: 16px 18px 18px; box-shadow: 0 6px 20px rgba(8,61,46,.08); }
+.azaan-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 16px; margin-bottom: 12px; font-size: .9rem; color: var(--muted); }
+.azaan-head strong { font-family: var(--serif); font-size: 1.15rem; color: var(--emerald-900); }
+.azaan-times { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; text-align: center; }
+.azaan-times li { background: var(--emerald-50); border-radius: 8px; padding: 9px 2px; }
+.azaan-times span { display: block; font-size: .78rem; color: var(--muted); }
+.azaan-times b { font-size: 1.05rem; color: var(--emerald-900); font-variant-numeric: tabular-nums; }
+.azaan-note { margin: 0; color: var(--muted); }
