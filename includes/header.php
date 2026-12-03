@@ -49,7 +49,7 @@ $navItems = [
   <nav class="main-nav" aria-label="Main">
     <div class="wrap">
       <?php foreach ($navItems as $key => $item): ?>
-        <a href="<?= $item[0] ?>"<?= $key === $activeNav ? ' class="active"' : '' ?>><?= $item[1] ?></a>
+        <a href="<?= $item[0] ?>"<?= $key === $activeNav ? ' class="active"' : '' ?><?= strpos($item[0], 'http') === 0 ? ' target="_blank" rel="noopener noreferrer"' : '' ?>><?= $item[1] ?></a>
       <?php endforeach; ?>
     </div>
   </nav>
