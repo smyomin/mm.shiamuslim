@@ -1,5 +1,5 @@
 <?php
-require __DIR__ . '/../includes/header.php';
+$activeNav = 'home'; require __DIR__ . '/../includes/header.php';
 $pageTitle = t('nav.home');
 $activeNav = 'home';
 ?>
