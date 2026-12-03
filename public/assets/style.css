@@ -90,3 +90,5 @@ main { min-height: 60vh; }
 .langs a:hover { color: #fff; }
 .langs a.on { color: #fff; font-weight: 600; border-bottom: 2px solid var(--gold); }
 .topbar .wrap { justify-content: flex-end; }
+html[lang="my"] body { line-height: 1.9; }
+html[lang="my"] .brand-text strong { line-height: 1.5; }
