@@ -1,5 +1,5 @@
 <?php
-$siteName = 'Myanmar Shia Portal';
+$siteName = 'Myanmar Shia Muslim Community';
 $activeNav = $activeNav ?? '';
 $navItems = [
     'home'     => ['/', 'Home'],
@@ -28,7 +28,7 @@ $navItems = [
 <body>
 <header class="site-header">
   <div class="topbar">
-    <div class="wrap">Community portal for the Myanmar Shia community</div>
+    <div class="wrap">Mosques, imam bargahs, heritage and community services</div>
   </div>
   <div class="mainbar">
     <div class="wrap mainbar-in">
@@ -38,7 +38,7 @@ $navItems = [
         </span>
         <span class="brand-text">
           <strong><?= $siteName ?></strong>
-          <small>Mosques, heritage and community</small>
+          <small>Faith, heritage and service</small>
         </span>
       </a>
       <button class="menu-btn" aria-label="Open menu" onclick="document.body.classList.toggle('nav-open')">
