@@ -89,3 +89,4 @@ main { min-height: 60vh; }
 .langs a { color: #cfe3d9; text-decoration: none; padding-bottom: 1px; }
 .langs a:hover { color: #fff; }
 .langs a.on { color: #fff; font-weight: 600; border-bottom: 2px solid var(--gold); }
+.topbar .wrap { justify-content: flex-end; }

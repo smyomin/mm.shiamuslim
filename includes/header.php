@@ -30,7 +30,7 @@ $here = strtok($_SERVER['REQUEST_URI'], '?');
 <header class="site-header">
   <div class="topbar">
     <div class="wrap">
-      <span><?= htmlspecialchars(t('topbar')) ?></span>
+      
       <span class="langs">
         <a href="<?= htmlspecialchars($here) ?>?lang=en" lang="en"<?= $lang === 'en' ? ' class="on"' : '' ?>>English</a>
         <a href="<?= htmlspecialchars($here) ?>?lang=my" lang="my"<?= $lang === 'my' ? ' class="on"' : '' ?>>&#4121;&#4156;&#4116;&#4154;&#4121;&#4140;</a>
