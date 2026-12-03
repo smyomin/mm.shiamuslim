@@ -72,3 +72,15 @@ main { min-height: 60vh; }
 .azaan-times span { display: block; font-size: .78rem; color: var(--muted); }
 .azaan-times b { font-size: 1.05rem; color: var(--emerald-900); font-variant-numeric: tabular-nums; }
 .azaan-note { margin: 0; color: var(--muted); }
+.modules { padding: 56px 0 8px; }
+.modules h2 { font-size: 1.6rem; margin-bottom: 18px; }
+.module-grid { display: grid; gap: 14px; grid-template-columns: 1fr; }
+.module { display: block; background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 18px 18px 16px; color: inherit; text-decoration: none; }
+.module h3 { font-size: 1.15rem; margin: 0 0 4px; }
+.module p { margin: 0 0 10px; color: var(--muted); font-size: .93rem; }
+.module .status { font-size: .82rem; font-weight: 600; color: var(--muted); }
+.module.is-live { border-left: 4px solid var(--gold); }
+.module.is-live .status { color: var(--emerald-700); }
+.module.is-live:hover { border-color: var(--emerald-700); border-left-color: var(--gold); box-shadow: 0 4px 14px rgba(8,61,46,.1); }
+@media (min-width: 640px) { .module-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 960px) { .module-grid { grid-template-columns: repeat(3, 1fr); } }

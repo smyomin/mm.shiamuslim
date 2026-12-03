@@ -33,4 +33,41 @@ require __DIR__ . '/../includes/header.php';
     </div>
   </div>
 </section>
+<?php
+$modules = [
+    ['Library', 'Books, news, videos and duas.', 'https://myanmarmuslim.org'],
+    ['Cemetery', 'Search for a grave and get directions.', null],
+    ['Masjids', 'Addresses, contacts and prayer arrangements.', null],
+    ['Imam Bargahs', 'Hussainiyahs and imam bargahs with majlis details.', null],
+    ['History and Heritage', 'The story of the community and its landmarks.', null],
+    ['Azaan and Events', 'Prayer times and the community calendar.', null],
+    ['Scholars', 'Scholars and how to reach them.', null],
+    ['Youth', 'The youth network and its programmes.', null],
+    ['Community Services', 'Support and services for the community.', null],
+];
+?>
+<section class="modules">
+  <div class="wrap">
+    <h2>Explore the community</h2>
+    <div class="module-grid">
+      <?php foreach ($modules as [$name, $desc, $url]):
+          $live = $url !== null;
+          $tag = $live ? 'a' : 'div';
+          $attrs = '';
+          if ($live) {
+              $attrs = ' href="' . $url . '"';
+              if (strpos($url, 'http') === 0) {
+                  $attrs .= ' target="_blank" rel="noopener noreferrer"';
+              }
+          }
+      ?>
+        <<?= $tag ?><?= $attrs ?> class="module<?= $live ? ' is-live' : '' ?>">
+          <h3><?= htmlspecialchars($name) ?></h3>
+          <p><?= htmlspecialchars($desc) ?></p>
+          <span class="status"><?= $live ? 'Open' : 'Coming soon' ?></span>
+        </<?= $tag ?>>
+      <?php endforeach; ?>
+    </div>
+  </div>
+</section>
 <?php require __DIR__ . '/../includes/footer.php'; ?>
