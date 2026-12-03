@@ -2,10 +2,10 @@
 <footer class="site-footer">
   <div class="wrap footer-in">
     <div>
-      <strong><?= $siteName ?></strong>
-      <p>A community resource for mosques, imam bargahs, heritage, events and services.</p>
+      <strong><?= htmlspecialchars(t('site.name')) ?></strong>
+      <p><?= htmlspecialchars(t('footer.text')) ?></p>
     </div>
-    <p class="copy">&copy; <?= date('Y') ?> <?= $siteName ?></p>
+    <p class="copy">&copy; <?= date('Y') ?> <?= htmlspecialchars(t('site.name')) ?></p>
   </div>
 </footer>
 </body>

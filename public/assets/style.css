@@ -84,3 +84,8 @@ main { min-height: 60vh; }
 .module.is-live:hover { border-color: var(--emerald-700); border-left-color: var(--gold); box-shadow: 0 4px 14px rgba(8,61,46,.1); }
 @media (min-width: 640px) { .module-grid { grid-template-columns: repeat(2, 1fr); } }
 @media (min-width: 960px) { .module-grid { grid-template-columns: repeat(3, 1fr); } }
+.topbar .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 16px; }
+.langs { display: flex; gap: 14px; }
+.langs a { color: #cfe3d9; text-decoration: none; padding-bottom: 1px; }
+.langs a:hover { color: #fff; }
+.langs a.on { color: #fff; font-weight: 600; border-bottom: 2px solid var(--gold); }
