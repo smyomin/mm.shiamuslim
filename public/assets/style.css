@@ -1,0 +1,19 @@
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; color: #1f2933; background: #f7faf8; line-height: 1.6; }
+.wrap { max-width: 1100px; margin: 0 auto; padding: 0 16px; }
+.site-header { background: #0f6b4f; color: #fff; border-bottom: 4px solid #c9a227; }
+.bar { display: flex; justify-content: space-between; align-items: center; min-height: 56px; }
+.brand { color: #fff; font-weight: 700; font-size: 1.15rem; text-decoration: none; }
+.menu-btn { background: none; border: 0; color: #fff; font-size: 1.6rem; cursor: pointer; }
+.main-nav { display: none; background: #0b5540; }
+.nav-open .main-nav { display: block; }
+.main-nav a { display: block; color: #fff; text-decoration: none; padding: 12px 0; border-top: 1px solid rgba(255,255,255,.15); }
+.main-nav a:hover { color: #e9c75a; }
+main { padding-top: 24px; padding-bottom: 40px; min-height: 60vh; }
+.site-footer { background: #0b5540; color: #d7e8e0; padding: 16px 0; text-align: center; font-size: .9rem; }
+@media (min-width: 800px) {
+  .menu-btn { display: none; }
+  .main-nav { display: block; }
+  .main-nav .wrap { display: flex; flex-wrap: wrap; gap: 4px 20px; }
+  .main-nav a { border-top: 0; padding: 10px 0; }
+}
