@@ -16,4 +16,6 @@ INSERT IGNORE INTO cities (name_en, name_my, sort_order) VALUES
   ('Naypyidaw', 'နေပြည်တော်', 4),
   ('Myitkyina', 'မြစ်ကြီးနား', 5),
   ('Bago', 'ပဲခူး', 6),
-  ('Taunggyi', 'တောင်ကြီး', 7);
+  ('Taunggyi', 'တောင်ကြီး', 7),
+  ('Pyay', 'ပြည်', 8),
+  ('Thandwe', 'သံတွဲ', 9);
