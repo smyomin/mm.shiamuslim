@@ -9,7 +9,7 @@ $activeNav = 'home';
     <p><?= htmlspecialchars(t('hero.text')) ?></p>
     <div class="hero-actions">
       <a class="btn btn-gold" href="https://myanmarmuslim.org" target="_blank" rel="noopener noreferrer"><?= htmlspecialchars(t('hero.btn.library')) ?></a>
-      <a class="btn btn-line" href="#"><?= htmlspecialchars(t('hero.btn.masjid')) ?></a>
+      <a class="btn btn-line" href="/masjids"><?= htmlspecialchars(t('hero.btn.masjid')) ?></a>
     </div>
   </div>
 </section>
@@ -37,7 +37,7 @@ $activeNav = 'home';
 $modules = [
     'library'  => 'https://myanmarmuslim.org',
     'cemetery' => null,
-    'masjids'  => null,
+    'masjids'  => '/masjids',
     'bargahs'  => null,
     'heritage' => null,
     'azaan'    => null,

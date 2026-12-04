@@ -81,4 +81,8 @@ return [
 'error.404.title' => 'Page not found',
     'error.404.text'  => 'The page you are looking for may have moved or no longer exists.',
     'error.back'      => 'Back to the home page',
+'masjids.title'      => 'Masjids',
+    'masjids.intro'      => 'Masjids of the Myanmar Shia Muslim community.',
+    'masjids.empty'      => 'No masjids have been added yet. Please check again soon.',
+    'masjids.directions' => 'Get directions',
 ];

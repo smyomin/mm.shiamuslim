@@ -94,3 +94,9 @@ html[lang="my"] body { line-height: 1.9; }
 html[lang="my"] .brand-text strong { line-height: 1.5; }
 .notfound { padding: 72px 0 40px; }
 .notfound p { max-width: 54ch; margin: 0 0 24px; color: var(--muted); }
+.page-head { background: var(--emerald-900); color: #fff; padding: 36px 0 40px; border-bottom: 4px solid var(--gold); }
+.page-head h1 { color: #fff; margin-bottom: .2em; }
+.page-head p { margin: 0; color: #d3e6dc; max-width: 60ch; }
+.list-section { padding-top: 32px; }
+.module .meta { color: var(--emerald-700); font-weight: 600; margin-bottom: 6px; }
+.module a.status { color: var(--emerald-700); }
