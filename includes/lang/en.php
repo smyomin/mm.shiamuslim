@@ -86,4 +86,9 @@ return [
     'masjids.empty'      => 'No masjids have been added yet. Please check again soon.',
     'masjids.directions' => 'Get directions',
 'masjids.allcities' => 'All cities',
+'masjid.address' => 'Address',
+    'masjid.about'   => 'About',
+    'masjid.notes'   => 'Good to know',
+    'masjid.members' => 'Phone and contact details are available to approved community members.',
+    'masjid.back'    => 'Back to all masjids',
 ];

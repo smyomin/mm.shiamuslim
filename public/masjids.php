@@ -47,7 +47,7 @@ $rows = $st->fetchAll();
     <div class="module-grid">
       <?php foreach ($rows as $r): ?>
         <div class="module">
-          <h3><?= htmlspecialchars(loc($r, 'name')) ?></h3>
+          <h3><a href="/masjid?id=<?= (int) $r['id'] ?>"><?= htmlspecialchars(loc($r, 'name')) ?></a></h3>
           <p class="meta"><?= htmlspecialchars(trim(loc($r, 'township') . ', ' . loc($r, 'city'), ', ')) ?></p>
           <?php if (loc($r, 'address') !== ''): ?><p><?= htmlspecialchars(loc($r, 'address')) ?></p><?php endif; ?>
           <?php if (strpos($r['map_url'], 'https://') === 0): ?>
