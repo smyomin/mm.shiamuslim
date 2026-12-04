@@ -5,9 +5,26 @@ $pageTitle = t('masjids.title');
 $activeNav = 'masjids';
 require __DIR__ . '/../includes/header.php';
 
-$rows = db()->query(
-    "SELECT * FROM masjids WHERE is_published = 1 AND visible_to = 'everyone' ORDER BY sort_order, name_en"
+$cityId = isset($_GET['city']) ? (int) $_GET['city'] : 0;
+
+$cities = db()->query(
+    "SELECT c.* FROM cities c WHERE c.is_active = 1 AND EXISTS (
+        SELECT 1 FROM masjids m WHERE m.city_id = c.id AND m.is_published = 1 AND m.visible_to = 'everyone'
+     ) ORDER BY c.sort_order"
 )->fetchAll();
+
+$sql = "SELECT m.*, c.name_en AS city_en, c.name_my AS city_my
+        FROM masjids m LEFT JOIN cities c ON c.id = m.city_id
+        WHERE m.is_published = 1 AND m.visible_to = 'everyone'";
+$args = [];
+if ($cityId > 0) {
+    $sql .= ' AND m.city_id = ?';
+    $args[] = $cityId;
+}
+$sql .= ' ORDER BY c.sort_order, m.sort_order, m.name_en';
+$st = db()->prepare($sql);
+$st->execute($args);
+$rows = $st->fetchAll();
 ?>
 <section class="page-head">
   <div class="wrap">
@@ -16,6 +33,14 @@ $rows = db()->query(
   </div>
 </section>
 <section class="wrap list-section">
+  <?php if (count($cities) > 1): ?>
+    <nav class="chips" aria-label="<?= htmlspecialchars(t('masjids.allcities')) ?>">
+      <a class="chip<?= $cityId === 0 ? ' on' : '' ?>" href="/masjids"><?= htmlspecialchars(t('masjids.allcities')) ?></a>
+      <?php foreach ($cities as $c): ?>
+        <a class="chip<?= $cityId === (int) $c['id'] ? ' on' : '' ?>" href="/masjids?city=<?= (int) $c['id'] ?>"><?= htmlspecialchars(loc($c, 'name')) ?></a>
+      <?php endforeach; ?>
+    </nav>
+  <?php endif; ?>
   <?php if (!$rows): ?>
     <p class="azaan-note"><?= htmlspecialchars(t('masjids.empty')) ?></p>
   <?php else: ?>

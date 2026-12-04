@@ -85,4 +85,5 @@ return [
     'masjids.intro'      => 'Masjids of the Myanmar Shia Muslim community.',
     'masjids.empty'      => 'No masjids have been added yet. Please check again soon.',
     'masjids.directions' => 'Get directions',
+'masjids.allcities' => 'All cities',
 ];

@@ -100,3 +100,7 @@ html[lang="my"] .brand-text strong { line-height: 1.5; }
 .list-section { padding-top: 32px; }
 .module .meta { color: var(--emerald-700); font-weight: 600; margin-bottom: 6px; }
 .module a.status { color: var(--emerald-700); }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 22px; }
+.chip { padding: 7px 14px; border: 1px solid var(--line); border-radius: 999px; background: #fff; color: var(--ink); text-decoration: none; font-size: .9rem; }
+.chip:hover { border-color: var(--emerald-700); }
+.chip.on { background: var(--emerald-700); border-color: var(--emerald-700); color: #fff; }
