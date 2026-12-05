@@ -206,3 +206,8 @@ body.admin { background: var(--page); }
 .btn-mini.fill { background: var(--c); color: #fff; }
 .btn-mini.fill:hover { filter: brightness(1.1); }
 .dc-body .tag { align-self: flex-start; }
+.module[style] { display: grid; grid-template-columns: auto 1fr; column-gap: 14px; row-gap: 4px; align-items: center; }
+.module[style] .mod-ico { width: 44px; height: 44px; margin: 0; }
+.module[style] h3 { margin: 0; min-width: 0; }
+.module[style] p { grid-column: 1 / -1; margin: 6px 0 0; }
+.module[style] .status { grid-column: 1 / -1; margin-top: 4px; }
