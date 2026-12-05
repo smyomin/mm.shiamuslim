@@ -61,7 +61,7 @@ $modules = [
               }
           }
       ?>
-        <<?= $tag ?><?= $attrs ?> class="module<?= $live ? ' is-live' : '' ?>">
+        <<?= $tag ?><?= $attrs ?> class="module<?= $live ? ' is-live' : '' ?>" style="--c: <?= module_style($key)[1] ?>"><span class="mod-ico"><?= icon(module_style($key)[0], 24) ?></span>
           <h3><?= htmlspecialchars(t("mod.$key.name")) ?></h3>
           <p><?= htmlspecialchars(t("mod.$key.desc")) ?></p>
           <span class="status"><?= htmlspecialchars(t($live ? 'status.open' : 'status.soon')) ?></span>

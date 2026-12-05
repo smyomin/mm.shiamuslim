@@ -185,3 +185,7 @@ body.admin { background: var(--page); }
   .side-foot { margin-top: 0; border-top: 0; padding-top: 0; flex-direction: row; flex-wrap: wrap; align-items: center; }
   .admin-content { padding: 20px 16px 40px; }
 }
+.module[style], .module[style].is-live { border-left: 1px solid var(--line); border-top: 4px solid var(--c); }
+.module[style].is-live:hover { border-color: var(--line); border-top-color: var(--c); }
+.mod-ico { display: grid; place-items: center; width: 46px; height: 46px; border-radius: 12px; margin-bottom: 12px; color: var(--c); background: color-mix(in srgb, var(--c) 12%, #fff); }
+.module[style]:not(.is-live) .mod-ico { opacity: .65; }

@@ -1,6 +1,7 @@
 <?php
 require_once __DIR__ . '/lang.php';
 require_once __DIR__ . '/track.php';
+require_once __DIR__ . '/icons.php';
 track_view();
 $activeNav = $activeNav ?? '';
 $navItems = [
