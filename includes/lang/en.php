@@ -102,4 +102,5 @@ return [
     'bargah.womens.yes'  => 'Available',
     'bargah.womens.no'   => 'Not available',
     'bargah.back'        => 'Back to all Imam Bargahs',
+'card.details' => 'Details',
 ];

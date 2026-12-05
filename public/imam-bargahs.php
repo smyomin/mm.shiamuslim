@@ -66,15 +66,7 @@ $rows = $st->fetchAll();
   <?php else: ?>
     <div class="module-grid">
       <?php foreach ($rows as $r): ?>
-        <div class="module">
-          <span class="tag"><?= htmlspecialchars(t('type.' . $r['type'])) ?></span>
-          <h3><a href="/imam-bargah?id=<?= (int) $r['id'] ?>"><?= htmlspecialchars(loc($r, 'name')) ?></a></h3>
-          <p class="meta"><?= htmlspecialchars(trim(loc($r, 'township') . ', ' . loc($r, 'city'), ', ')) ?></p>
-          <?php if (loc($r, 'address') !== ''): ?><p><?= htmlspecialchars(loc($r, 'address')) ?></p><?php endif; ?>
-          <?php if (strpos($r['map_url'], 'https://') === 0): ?>
-            <a class="status" href="<?= htmlspecialchars($r['map_url']) ?>" target="_blank" rel="noopener noreferrer"><?= htmlspecialchars(t('masjids.directions')) ?></a>
-          <?php endif; ?>
-        </div>
+<?= directory_card($r, '/imam-bargah?id=' . (int) $r['id'], 'bargahs', 'imam-bargahs') ?>
       <?php endforeach; ?>
     </div>
   <?php endif; ?>
