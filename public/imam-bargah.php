@@ -1,6 +1,7 @@
 <?php
 require_once __DIR__ . '/../includes/lang.php';
 require __DIR__ . '/../includes/db.php';
+require __DIR__ . '/../includes/detail.php';
 
 $id = isset($_GET['id']) ? (int) $_GET['id'] : 0;
 $st = db()->prepare(
@@ -19,6 +20,9 @@ $pageTitle = loc($r, 'name');
 $activeNav = 'bargahs';
 require __DIR__ . '/../includes/header.php';
 $place = trim(loc($r, 'township') . ', ' . loc($r, 'city'), ', ');
+$hasMap = strpos($r['map_url'], 'https://') === 0;
+$hasWomen = in_array($r['womens_section'], ['yes', 'no'], true);
+$hasCard = loc($r, 'address') !== '' || $hasMap || $hasWomen || $r['phone'] !== '';
 ?>
 <section class="page-head">
   <div class="wrap">
@@ -27,53 +31,35 @@ $place = trim(loc($r, 'township') . ', ' . loc($r, 'city'), ', ');
   </div>
 </section>
 <section class="wrap list-section">
-  <div class="detail">
-    <?php if ($r['photo'] !== ''): ?>
-      <img class="detail-photo" src="/uploads/imam-bargahs/<?= rawurlencode(basename($r['photo'])) ?>" alt="<?= htmlspecialchars(loc($r, 'name')) ?>">
-    <?php endif; ?>
-
-    <?php if (loc($r, 'address') !== ''): ?>
-      <div class="detail-block">
-        <h2><?= htmlspecialchars(t('masjid.address')) ?></h2>
-        <p><?= htmlspecialchars(loc($r, 'address')) ?></p>
-        <?php if (strpos($r['map_url'], 'https://') === 0): ?>
+  <div class="detail-layout<?= $hasCard ? '' : ' single' ?>">
+    <?= detail_photo('imam-bargahs', $r['photo'], loc($r, 'name')) ?>
+    <?php if ($hasCard): ?>
+      <aside class="detail-card">
+        <?php if (loc($r, 'address') !== ''): ?>
+          <div class="row">
+            <span class="label"><?= htmlspecialchars(t('masjid.address')) ?></span>
+            <p><?= htmlspecialchars(loc($r, 'address')) ?></p>
+          </div>
+        <?php endif; ?>
+        <?php if ($hasWomen): ?>
+          <div class="row">
+            <span class="label"><?= htmlspecialchars(t('bargah.womens')) ?></span>
+            <p><?= htmlspecialchars(t('bargah.womens.' . $r['womens_section'])) ?></p>
+          </div>
+        <?php endif; ?>
+        <?php if ($hasMap): ?>
           <a class="btn btn-gold" href="<?= htmlspecialchars($r['map_url']) ?>" target="_blank" rel="noopener noreferrer"><?= htmlspecialchars(t('masjids.directions')) ?></a>
         <?php endif; ?>
-      </div>
+        <?php if ($r['phone'] !== ''): ?>
+          <p class="locked"><?= htmlspecialchars(t('masjid.members')) ?></p>
+        <?php endif; ?>
+      </aside>
     <?php endif; ?>
-
-    <?php if (loc($r, 'description') !== ''): ?>
-      <div class="detail-block">
-        <h2><?= htmlspecialchars(t('masjid.about')) ?></h2>
-        <p><?= nl2br(htmlspecialchars(loc($r, 'description'))) ?></p>
-      </div>
-    <?php endif; ?>
-
-    <?php if (loc($r, 'programmes') !== ''): ?>
-      <div class="detail-block">
-        <h2><?= htmlspecialchars(t('bargah.programmes')) ?></h2>
-        <p><?= nl2br(htmlspecialchars(loc($r, 'programmes'))) ?></p>
-      </div>
-    <?php endif; ?>
-
-    <?php if (in_array($r['womens_section'], ['yes', 'no'], true)): ?>
-      <div class="detail-block">
-        <h2><?= htmlspecialchars(t('bargah.womens')) ?></h2>
-        <p><?= htmlspecialchars(t('bargah.womens.' . $r['womens_section'])) ?></p>
-      </div>
-    <?php endif; ?>
-
-    <?php if (loc($r, 'notes') !== ''): ?>
-      <div class="detail-block">
-        <h2><?= htmlspecialchars(t('masjid.notes')) ?></h2>
-        <p><?= nl2br(htmlspecialchars(loc($r, 'notes'))) ?></p>
-      </div>
-    <?php endif; ?>
-
-    <?php if ($r['phone'] !== ''): ?>
-      <p class="locked"><?= htmlspecialchars(t('masjid.members')) ?></p>
-    <?php endif; ?>
-
+  </div>
+  <div class="detail-more">
+    <?= detail_text(t('masjid.about'), loc($r, 'description')) ?>
+    <?= detail_text(t('bargah.programmes'), loc($r, 'programmes')) ?>
+    <?= detail_text(t('masjid.notes'), loc($r, 'notes')) ?>
     <a class="back" href="/imam-bargahs"><?= htmlspecialchars(t('bargah.back')) ?></a>
   </div>
 </section>
