@@ -1,5 +1,7 @@
 <?php
 require_once __DIR__ . '/lang.php';
+require_once __DIR__ . '/track.php';
+track_view();
 $activeNav = $activeNav ?? '';
 $navItems = [
     'home'     => ['/', 'nav.home'],
