@@ -103,4 +103,9 @@ return [
     'bargah.womens.no'   => 'Not available',
     'bargah.back'        => 'Back to all Imam Bargahs',
 'card.details' => 'Details',
+'azaan.page.title' => 'Azaan and Events',
+    'azaan.page.intro' => 'Daily prayer times and community events.',
+    'azaan.method'     => 'Prayer times for Yangon, calculated with the University of Tehran method.',
+    'events.title'     => 'Community events',
+    'events.soon'      => 'The community calendar is coming soon.',
 ];
