@@ -211,3 +211,15 @@ body.admin { background: var(--page); }
 .module[style] h3 { margin: 0; min-width: 0; }
 .module[style] p { grid-column: 1 / -1; margin: 6px 0 0; }
 .module[style] .status { grid-column: 1 / -1; margin-top: 4px; }
+/* Compact centred tiles, like the library's category grid */
+.modules .module-grid { grid-template-columns: repeat(2, 1fr); gap: 14px; }
+@media (min-width: 640px) { .modules .module-grid { grid-template-columns: repeat(3, 1fr); } }
+@media (min-width: 960px) { .modules .module-grid { grid-template-columns: repeat(4, 1fr); } }
+.modules .module[style] { --c: #0f6b4f !important; display: flex; flex-direction: column; align-items: center; text-align: center; padding: 22px 12px 18px; border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 1px 3px rgba(8,61,46,.08); background: #fff; }
+.modules .module[style] .mod-ico { width: 52px; height: 52px; border-radius: 50%; margin: 0 0 12px; background: #f1f3f2; color: var(--emerald-700); }
+.modules .module[style] h3 { font-size: 1rem; line-height: 1.35; }
+.modules .module[style] p { display: none; }
+.modules .module[style].is-live .status { display: none; }
+.modules .module[style]:not(.is-live) .status { margin-top: 6px; font-size: .75rem; font-weight: 600; color: var(--muted); }
+.modules .module[style]:not(.is-live) { opacity: .8; }
+.modules .module[style].is-live:hover { border-color: var(--emerald-700); box-shadow: 0 6px 16px rgba(8,61,46,.14); transform: translateY(-2px); }

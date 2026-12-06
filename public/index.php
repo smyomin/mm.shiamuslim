@@ -13,26 +13,6 @@ $activeNav = 'home';
     </div>
   </div>
 </section>
-<?php require __DIR__ . '/../includes/azaan.php'; $az = azaan_today(); ?>
-<section class="azaan">
-  <div class="wrap">
-    <div class="azaan-card">
-      <div class="azaan-head">
-        <strong><?= htmlspecialchars(t('azaan.title')) ?></strong>
-        <?php if ($az): ?><span><?= htmlspecialchars(azaan_dates($az)) ?></span><?php endif; ?>
-      </div>
-      <?php if ($az): ?>
-        <ul class="azaan-times">
-          <?php foreach ($az['times'] as $label => $time): ?>
-            <li><span><?= htmlspecialchars(t('prayer.' . strtolower($label))) ?></span><b><?= htmlspecialchars($time) ?></b></li>
-          <?php endforeach; ?>
-        </ul>
-      <?php else: ?>
-        <p class="azaan-note"><?= htmlspecialchars(t('azaan.unavailable')) ?></p>
-      <?php endif; ?>
-    </div>
-  </div>
-</section>
 <?php
 $modules = [
     'library'  => 'https://myanmarmuslim.org',
