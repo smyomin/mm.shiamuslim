@@ -16,7 +16,7 @@ $activeNav = 'home';
 <?php
 $modules = [
     'library'  => 'https://myanmarmuslim.org',
-    'cemetery' => null,
+    'cemetery' => CEMETERY_URL,
     'masjids'  => '/masjids',
     'bargahs'  => '/imam-bargahs',
     'heritage' => null,

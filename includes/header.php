@@ -2,13 +2,14 @@
 require_once __DIR__ . '/lang.php';
 require_once __DIR__ . '/track.php';
 require_once __DIR__ . '/icons.php';
+require_once __DIR__ . '/sites.php';
 require_once __DIR__ . '/cards.php';
 track_view();
 $activeNav = $activeNav ?? '';
 $navItems = [
     'home'     => ['/', 'nav.home'],
     'library'  => ['https://myanmarmuslim.org', 'nav.library'],
-    'cemetery' => ['#', 'nav.cemetery'],
+    'cemetery' => [CEMETERY_URL, 'nav.cemetery'],
     'masjids'  => ['/masjids', 'nav.masjids'],
     'bargahs'  => ['/imam-bargahs', 'nav.bargahs'],
     'heritage' => ['#', 'nav.heritage'],
