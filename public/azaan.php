@@ -1,10 +1,12 @@
 <?php
 require_once __DIR__ . '/../includes/lang.php';
 require __DIR__ . '/../includes/azaan.php';
+require __DIR__ . '/../includes/hijri.php';
 $pageTitle = t('azaan.page.title');
 $activeNav = 'azaan';
 require __DIR__ . '/../includes/header.php';
 $az = azaan_today();
+$upcoming = $az ? upcoming_islamic_dates($az, 6) : [];
 
 $rows = [];
 $next = null;
@@ -65,6 +67,7 @@ if ($az) {
         </div>
       <?php endif; ?>
 
+      <?= upcoming_panel($upcoming) ?>
       <div class="panel">
         <h2><?= htmlspecialchars(t('events.title')) ?></h2>
         <p class="azaan-note"><?= htmlspecialchars(t('events.soon')) ?></p>

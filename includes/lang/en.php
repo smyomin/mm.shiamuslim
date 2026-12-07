@@ -113,4 +113,10 @@ return [
     'azaan.next'          => 'Next',
     'azaan.today.islamic' => "Today's Islamic date",
     'azaan.hijri.note'    => 'Calculated date. It may differ by a day depending on moon sighting.',
+'upcoming.title' => 'Upcoming Islamic dates',
+    'upcoming.none'  => 'No upcoming dates to show.',
+    'upcoming.note'  => 'Dates are calculated and may vary by a day with moon sighting. Some dates differ between traditions.',
+    'days.today'     => 'Today',
+    'days.tomorrow'  => 'Tomorrow',
+    'days.in'        => 'In %d days',
 ];
