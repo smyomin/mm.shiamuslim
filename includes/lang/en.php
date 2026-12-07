@@ -108,4 +108,9 @@ return [
     'azaan.method'     => 'Prayer times for Yangon, calculated with the University of Tehran method.',
     'events.title'     => 'Community events',
     'events.soon'      => 'The community calendar is coming soon.',
+'prayer.dhuhr.asr'    => 'Dhuhr / then Asr',
+    'prayer.maghrib.isha' => 'Maghrib / then Isha',
+    'azaan.next'          => 'Next',
+    'azaan.today.islamic' => "Today's Islamic date",
+    'azaan.hijri.note'    => 'Calculated date. It may differ by a day depending on moon sighting.',
 ];

@@ -5,6 +5,27 @@ $pageTitle = t('azaan.page.title');
 $activeNav = 'azaan';
 require __DIR__ . '/../includes/header.php';
 $az = azaan_today();
+
+$rows = [];
+$next = null;
+if ($az) {
+    $nowHm = (new DateTime('now', new DateTimeZone('Asia/Yangon')))->format('H:i');
+    $rows = [
+        ['prayer.fajr', 'moon', $az['times']['Fajr']],
+        ['prayer.sunrise', 'sunrise', $az['times']['Sunrise']],
+        ['prayer.dhuhr.asr', 'sun', $az['times']['Dhuhr']],
+        ['prayer.maghrib.isha', 'sunset', $az['times']['Maghrib']],
+    ];
+    foreach ($rows as $i => $r) {
+        if ($r[2] > $nowHm) {
+            $next = $i;
+            break;
+        }
+    }
+    if ($next === null) {
+        $next = 0;
+    }
+}
 ?>
 <section class="page-head">
   <div class="wrap">
@@ -13,24 +34,42 @@ $az = azaan_today();
   </div>
 </section>
 <section class="wrap list-section">
-  <div class="azaan-card">
-    <div class="azaan-head">
-      <strong><?= htmlspecialchars(t('azaan.title')) ?></strong>
-      <?php if ($az): ?><span><?= htmlspecialchars(azaan_dates($az)) ?></span><?php endif; ?>
+  <div class="az-layout">
+    <div class="az-card">
+      <div class="az-head">
+        <strong><?= htmlspecialchars(t('azaan.title')) ?></strong>
+      </div>
+      <?php if ($az): ?>
+        <ul class="az-rows">
+          <?php foreach ($rows as $i => [$label, $ico, $time]): ?>
+            <li class="az-row<?= $i === $next ? ' next' : '' ?>">
+              <span class="az-ico"><?= icon($ico, 20) ?></span>
+              <span class="az-name"><?= htmlspecialchars(t($label)) ?><?php if ($i === $next): ?> <em><?= htmlspecialchars(t('azaan.next')) ?></em><?php endif; ?></span>
+              <b class="az-time"><?= htmlspecialchars($time) ?></b>
+            </li>
+          <?php endforeach; ?>
+        </ul>
+        <p class="azaan-method"><?= htmlspecialchars(t('azaan.method')) ?></p>
+      <?php else: ?>
+        <p class="azaan-note"><?= htmlspecialchars(t('azaan.unavailable')) ?></p>
+      <?php endif; ?>
     </div>
-    <?php if ($az): ?>
-      <ul class="azaan-times">
-        <?php foreach ($az['times'] as $label => $time): ?>
-          <li><span><?= htmlspecialchars(t('prayer.' . strtolower($label))) ?></span><b><?= htmlspecialchars($time) ?></b></li>
-        <?php endforeach; ?>
-      </ul>
-      <p class="azaan-method"><?= htmlspecialchars(t('azaan.method')) ?></p>
-    <?php else: ?>
-      <p class="azaan-note"><?= htmlspecialchars(t('azaan.unavailable')) ?></p>
-    <?php endif; ?>
-  </div>
 
-  <h2 class="events-h"><?= htmlspecialchars(t('events.title')) ?></h2>
-  <p class="azaan-note"><?= htmlspecialchars(t('events.soon')) ?></p>
+    <div class="az-side">
+      <?php if ($az && !empty($az['hm'])): ?>
+        <div class="hijri-banner">
+          <span class="lbl"><?= htmlspecialchars(t('azaan.today.islamic')) ?></span>
+          <div class="big"><?= htmlspecialchars($az['hd'] . ' ' . t('hijri.' . $az['hm']) . ' ' . $az['hy'] . ' ' . t('hijri.era')) ?></div>
+          <div class="greg"><?= htmlspecialchars(t('weekday.' . $az['w']) . ', ' . $az['d'] . ' ' . t('month.' . $az['m']) . ' ' . $az['y']) ?></div>
+          <div class="note"><?= htmlspecialchars(t('azaan.hijri.note')) ?></div>
+        </div>
+      <?php endif; ?>
+
+      <div class="panel">
+        <h2><?= htmlspecialchars(t('events.title')) ?></h2>
+        <p class="azaan-note"><?= htmlspecialchars(t('events.soon')) ?></p>
+      </div>
+    </div>
+  </div>
 </section>
 <?php require __DIR__ . '/../includes/footer.php'; ?>
