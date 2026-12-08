@@ -305,3 +305,9 @@ html[lang="my"] .ev-date small { font-size: .68rem; letter-spacing: 0; text-tran
 .form-card .hint { font-size: .78rem; color: var(--muted); font-weight: 400; }
 .form-actions { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; margin-top: 16px; }
 .form-error div + div { margin-top: 4px; }
+.form-card h2 { font-size: 1.15rem; margin: 0 0 4px; }
+.skip-list { list-style: none; margin: 10px 0; padding: 0; display: grid; gap: 8px; }
+.skip-list li { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 12px; background: #f6f8f7; border-radius: 8px; max-width: 420px; }
+.skip-list form { margin: 0; }
+.btn-small-dark { background: #fff; border: 1px solid var(--line); border-radius: 6px; padding: 4px 12px; font: inherit; cursor: pointer; }
+.btn-small-dark:hover { border-color: #b3261e; color: #b3261e; }

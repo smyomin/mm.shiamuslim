@@ -6,13 +6,17 @@ $pdo = db();
 $h = fn($s): string => htmlspecialchars((string) $s);
 $id = isset($_GET['id']) ? (int) $_GET['id'] : 0;
 $cats = ['prayer' => 'Prayer', 'majlis' => 'Majlis', 'dua' => 'Dua', 'lecture' => 'Lecture', 'youth' => 'Youth', 'other' => 'Other'];
+$isDate = function (string $s): ?DateTime {
+    $d = DateTime::createFromFormat('Y-m-d', $s);
+    return ($d && $d->format('Y-m-d') === $s) ? $d : null;
+};
 
 $masjids = $pdo->query('SELECT id, name_en FROM masjids ORDER BY name_en')->fetchAll();
 $bargahs = $pdo->query('SELECT id, name_en FROM imam_bargahs ORDER BY name_en')->fetchAll();
 
 $e = ['venue' => '', 'category' => 'majlis', 'title_en' => '', 'title_my' => '', 'speaker_en' => '', 'speaker_my' => '',
       'description_en' => '', 'description_my' => '', 'starts_on' => '', 'start_time' => '', 'end_time' => '',
-      'visible_to' => 'everyone', 'is_published' => 1];
+      'visible_to' => 'everyone', 'is_published' => 1, 'repeat_type' => 'none', 'ends_on' => ''];
 
 if ($id) {
     $st = $pdo->prepare('SELECT * FROM events WHERE id = ?');
@@ -34,16 +38,44 @@ if ($id) {
 
 $errors = [];
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    $act = $_POST['action'] ?? 'save';
     if (!csrf_ok()) {
         $errors[] = 'Your session expired. Please try again.';
-    } elseif (($_POST['action'] ?? '') === 'delete' && $id) {
+    } elseif ($act === 'delete' && $id) {
         $pdo->prepare('DELETE FROM events WHERE id = ?')->execute([$id]);
         log_action((int) $user['id'], 'event.delete', 'event ' . $id . ': ' . $e['title_en']);
         $_SESSION['flash'] = 'Event deleted.';
         header('Location: /admin/events');
         exit;
+    } elseif ($id && ($act === 'skip_add' || $act === 'skip_remove')) {
+        $sd = trim((string) ($_POST['skip_date'] ?? ''));
+        $d = $isDate($sd);
+        if ($e['repeat_type'] !== 'weekly') {
+            $errors[] = 'Only weekly events can skip a week.';
+        } elseif (!$d) {
+            $errors[] = 'Choose a valid date.';
+        } elseif ($act === 'skip_remove') {
+            $pdo->prepare('DELETE FROM event_skips WHERE event_id = ? AND skip_date = ?')->execute([$id, $sd]);
+            log_action((int) $user['id'], 'event.unskip', 'event ' . $id . ': ' . $sd);
+            $_SESSION['flash'] = 'The skipped date was removed.';
+            header('Location: /admin/event-edit?id=' . $id);
+            exit;
+        } else {
+            $first = new DateTime($e['starts_on']);
+            if ($d->format('w') !== $first->format('w')) {
+                $errors[] = 'That date is not a ' . $first->format('l') . '.';
+            } elseif ($sd < $e['starts_on'] || ($e['ends_on'] !== '' && $sd > $e['ends_on'])) {
+                $errors[] = 'That date is outside the dates of this event.';
+            } else {
+                $pdo->prepare('INSERT IGNORE INTO event_skips (event_id, skip_date) VALUES (?, ?)')->execute([$id, $sd]);
+                log_action((int) $user['id'], 'event.skip', 'event ' . $id . ': ' . $sd);
+                $_SESSION['flash'] = 'That date will be skipped.';
+                header('Location: /admin/event-edit?id=' . $id);
+                exit;
+            }
+        }
     } else {
-        foreach (['venue', 'category', 'title_en', 'title_my', 'speaker_en', 'speaker_my', 'description_en', 'description_my', 'starts_on', 'start_time', 'end_time', 'visible_to'] as $k) {
+        foreach (['venue', 'category', 'title_en', 'title_my', 'speaker_en', 'speaker_my', 'description_en', 'description_my', 'starts_on', 'start_time', 'end_time', 'visible_to', 'repeat_type', 'ends_on'] as $k) {
             $e[$k] = trim((string) ($_POST[$k] ?? ''));
         }
         $e['is_published'] = isset($_POST['is_published']) ? 1 : 0;
@@ -85,9 +117,20 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         if (!in_array($e['visible_to'], ['everyone', 'members'], true)) {
             $errors[] = 'Choose who can see this event.';
         }
-        $d = DateTime::createFromFormat('Y-m-d', $e['starts_on']);
-        if (!$d || $d->format('Y-m-d') !== $e['starts_on']) {
+        if (!in_array($e['repeat_type'], ['none', 'weekly'], true)) {
+            $errors[] = 'Choose how often the event repeats.';
+        }
+        if (!$isDate($e['starts_on'])) {
             $errors[] = 'Enter a valid date.';
+        }
+        if ($e['repeat_type'] !== 'weekly') {
+            $e['ends_on'] = '';
+        } elseif ($e['ends_on'] !== '') {
+            if (!$isDate($e['ends_on'])) {
+                $errors[] = 'Enter a valid "repeat until" date, or leave it empty.';
+            } elseif ($isDate($e['starts_on']) && $e['ends_on'] < $e['starts_on']) {
+                $errors[] = 'The "repeat until" date cannot be before the first date.';
+            }
         }
         $tre = '/^([01]\d|2[0-3]):[0-5]\d$/';
         if (!preg_match($tre, $e['start_time'])) {
@@ -98,17 +141,20 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         }
 
         if (!$errors) {
+            $ends = $e['ends_on'] !== '' ? $e['ends_on'] : null;
             $args = [$mid, $bid, $e['category'], $e['title_en'], $e['title_my'], $e['speaker_en'], $e['speaker_my'],
                      $e['description_en'] !== '' ? $e['description_en'] : null,
                      $e['description_my'] !== '' ? $e['description_my'] : null,
                      $e['starts_on'], $e['start_time'], $e['end_time'] !== '' ? $e['end_time'] : null,
-                     $e['visible_to'], $e['is_published']];
+                     $e['visible_to'], $e['is_published'], $e['repeat_type'], $ends];
             if ($id) {
-                $pdo->prepare('UPDATE events SET masjid_id=?, bargah_id=?, category=?, title_en=?, title_my=?, speaker_en=?, speaker_my=?, description_en=?, description_my=?, starts_on=?, start_time=?, end_time=?, visible_to=?, is_published=? WHERE id=?')
+                $pdo->prepare('UPDATE events SET masjid_id=?, bargah_id=?, category=?, title_en=?, title_my=?, speaker_en=?, speaker_my=?, description_en=?, description_my=?, starts_on=?, start_time=?, end_time=?, visible_to=?, is_published=?, repeat_type=?, ends_on=? WHERE id=?')
                     ->execute(array_merge($args, [$id]));
+                $pdo->prepare("DELETE FROM event_skips WHERE event_id = ? AND (? = 'none' OR skip_date < ? OR (? IS NOT NULL AND skip_date > ?) OR DAYOFWEEK(skip_date) <> DAYOFWEEK(?))")
+                    ->execute([$id, $e['repeat_type'], $e['starts_on'], $ends, $ends, $e['starts_on']]);
                 log_action((int) $user['id'], 'event.update', 'event ' . $id . ': ' . $e['title_en']);
             } else {
-                $pdo->prepare('INSERT INTO events (masjid_id, bargah_id, category, title_en, title_my, speaker_en, speaker_my, description_en, description_my, starts_on, start_time, end_time, visible_to, is_published, created_by) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)')
+                $pdo->prepare('INSERT INTO events (masjid_id, bargah_id, category, title_en, title_my, speaker_en, speaker_my, description_en, description_my, starts_on, start_time, end_time, visible_to, is_published, repeat_type, ends_on, created_by) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)')
                     ->execute(array_merge($args, [(int) $user['id']]));
                 log_action((int) $user['id'], 'event.create', 'event ' . $pdo->lastInsertId() . ': ' . $e['title_en']);
             }
@@ -119,8 +165,18 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
 }
 
+$skips = [];
+if ($id && $e['repeat_type'] === 'weekly') {
+    $q = $pdo->prepare('SELECT skip_date FROM event_skips WHERE event_id = ? ORDER BY skip_date');
+    $q->execute([$id]);
+    $skips = $q->fetchAll(PDO::FETCH_COLUMN);
+}
+$flash = $_SESSION['flash'] ?? '';
+unset($_SESSION['flash']);
+
 admin_head($id ? 'Edit event' : 'Add event', $user, 'events');
 ?>
+<?php if ($flash !== ''): ?><p class="flash"><?= $h($flash) ?></p><?php endif; ?>
 <?php if ($errors): ?>
   <div class="form-error"><?php foreach ($errors as $m): ?><div><?= $h($m) ?></div><?php endforeach; ?></div>
 <?php endif; ?>
@@ -160,11 +216,21 @@ admin_head($id ? 'Edit event' : 'Add event', $user, 'events');
           <?php endforeach; ?>
         </select>
       </div>
-      <div><label for="starts_on">Date</label><input id="starts_on" name="starts_on" type="date" value="<?= $h($e['starts_on']) ?>" required></div>
+      <div><label for="starts_on">Date <span class="hint">first date, if it repeats</span></label><input id="starts_on" name="starts_on" type="date" value="<?= $h($e['starts_on']) ?>" required></div>
     </div>
     <div class="fgrid two">
       <div><label for="start_time">Start time</label><input id="start_time" name="start_time" type="time" value="<?= $h($e['start_time']) ?>" required></div>
       <div><label for="end_time">End time <span class="hint">optional</span></label><input id="end_time" name="end_time" type="time" value="<?= $h($e['end_time']) ?>"></div>
+    </div>
+    <div class="fgrid two">
+      <div>
+        <label for="repeat_type">Repeats</label>
+        <select id="repeat_type" name="repeat_type">
+          <option value="none"<?= $e['repeat_type'] === 'none' ? ' selected' : '' ?>>Does not repeat</option>
+          <option value="weekly"<?= $e['repeat_type'] === 'weekly' ? ' selected' : '' ?>>Every week, on the same day as the date</option>
+        </select>
+      </div>
+      <div><label for="ends_on">Repeat until <span class="hint">optional, empty = no end</span></label><input id="ends_on" name="ends_on" type="date" value="<?= $h($e['ends_on']) ?>"></div>
     </div>
     <div class="fgrid two">
       <div><label for="description_en">Description (English) <span class="hint">optional</span></label><textarea id="description_en" name="description_en"><?= $h($e['description_en']) ?></textarea></div>
@@ -189,6 +255,37 @@ admin_head($id ? 'Edit event' : 'Add event', $user, 'events');
     <a href="/admin/events">Cancel</a>
   </div>
 </form>
+
+<?php if ($id && $e['repeat_type'] === 'weekly'): ?>
+  <div class="form-card">
+    <h2>Skipped weeks</h2>
+    <p class="hint">Use this when the programme will not take place on one date, for example a holiday.</p>
+    <?php if ($skips): ?>
+      <ul class="skip-list">
+        <?php foreach ($skips as $sd): ?>
+          <li>
+            <span><?= $h(date('D j M Y', strtotime($sd))) ?></span>
+            <form method="post" action="/admin/event-edit?id=<?= $id ?>">
+              <input type="hidden" name="csrf" value="<?= $h(csrf_token()) ?>">
+              <input type="hidden" name="action" value="skip_remove">
+              <input type="hidden" name="skip_date" value="<?= $h($sd) ?>">
+              <button class="btn-small-dark" type="submit">Remove</button>
+            </form>
+          </li>
+        <?php endforeach; ?>
+      </ul>
+    <?php else: ?>
+      <p class="azaan-note">No skipped weeks.</p>
+    <?php endif; ?>
+    <form method="post" action="/admin/event-edit?id=<?= $id ?>" class="form-actions">
+      <input type="hidden" name="csrf" value="<?= $h(csrf_token()) ?>">
+      <input type="hidden" name="action" value="skip_add">
+      <input type="date" name="skip_date" required>
+      <button class="btn-admin" type="submit">Skip this date</button>
+    </form>
+  </div>
+<?php endif; ?>
+
 <?php if ($id): ?>
   <form method="post" action="/admin/event-edit?id=<?= $id ?>" class="form-actions" onsubmit="return confirm('Delete this event for good?');">
     <input type="hidden" name="csrf" value="<?= $h(csrf_token()) ?>">

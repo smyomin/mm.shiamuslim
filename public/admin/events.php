@@ -30,7 +30,7 @@ admin_head('Events', $user, 'events');
         <tr>
           <td><strong><?= $h($r['title_en']) ?></strong><?= $r['title_my'] !== '' ? '<div class="sub">' . $h($r['title_my']) . '</div>' : '' ?></td>
           <td><?= $h($r['venue']) ?><div class="sub"><?= $r['vtype'] === 'masjid' ? 'Masjid' : 'Imam Bargah' ?></div></td>
-          <td><?= $h($r['starts_on']) ?><div class="sub"><?= $h(substr($r['start_time'], 0, 5)) ?></div></td>
+          <td><?php if ($r['repeat_type'] === 'weekly'): ?>Every <?= $h(date('l', strtotime($r['starts_on']))) ?><div class="sub"><?= $h(substr($r['start_time'], 0, 5)) ?> &middot; from <?= $h($r['starts_on']) ?><?= $r['ends_on'] ? ' to ' . $h($r['ends_on']) : '' ?></div><?php else: ?><?= $h($r['starts_on']) ?><div class="sub"><?= $h(substr($r['start_time'], 0, 5)) ?></div><?php endif; ?></td>
           <td><?= $h(ucfirst($r['category'])) ?></td>
           <td><?= $r['visible_to'] === 'members' ? 'Members' : 'Everyone' ?></td>
           <td><span class="badge <?= $r['is_published'] ? 'on' : 'off' ?>"><?= $r['is_published'] ? 'Live' : 'Hidden' ?></span></td>
