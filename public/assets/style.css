@@ -262,3 +262,22 @@ body.admin { background: var(--page); }
 .ev-date.other { background: #8a6d12; }
 .ev-sub { font-size: .85rem; color: var(--muted); }
 .ev-when { font-size: .8rem; color: var(--emerald-700); font-weight: 600; margin-top: 2px; }
+/* Azaan and Events layout: two columns on a wide screen, events kept near the top on a phone */
+.az-layout { display: grid; gap: 20px; grid-template-columns: 1fr; }
+.az-col { display: contents; }
+.az-hijri { order: 1; }
+.az-prayer { order: 2; }
+.az-events { order: 3; }
+.az-upcoming { order: 4; }
+@media (min-width: 900px) {
+  .az-layout { grid-template-columns: 2fr 3fr; align-items: start; }
+  .az-col { display: grid; gap: 20px; align-content: start; }
+  .az-hijri, .az-prayer, .az-events, .az-upcoming { order: 0; }
+}
+.h-ico { display: flex; align-items: center; gap: 8px; }
+.h-ico svg { color: var(--emerald-700); flex: none; }
+.ev-date { min-width: 56px; padding: 6px 4px; }
+.ev-date b { font-size: 1.3rem; }
+.ev-date small { font-size: .7rem; letter-spacing: .06em; text-transform: uppercase; }
+.ev-list { gap: 10px; }
+.ev-item { padding: 10px; gap: 12px; }

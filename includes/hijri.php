@@ -66,7 +66,7 @@ function upcoming_islamic_dates(array $az, int $limit = 6): array
 function upcoming_panel(array $items): string
 {
     $e = fn($s): string => htmlspecialchars((string) $s);
-    $h = '<div class="panel"><h2>' . $e(t('upcoming.title')) . '</h2>';
+    $h = '<div class="panel"><h2 class="h-ico">' . icon('calendar', 18) . '<span>' . $e(t('upcoming.title')) . '</span></h2>';
     if (!$items) {
         return $h . '<p class="azaan-note">' . $e(t('upcoming.none')) . '</p></div>';
     }
@@ -75,7 +75,7 @@ function upcoming_panel(array $items): string
         $r = $it['row'];
         $d = $it['date'];
         $when = $it['days'] === 0 ? t('days.today') : ($it['days'] === 1 ? t('days.tomorrow') : sprintf(t('days.in'), $it['days']));
-        $h .= '<li class="ev-item"><span class="ev-date ' . $e($r['kind']) . '"><b>' . $d->format('j') . '</b><small>' . $e(t('month.' . (int) $d->format('n'))) . '</small></span>'
+        $h .= '<li class="ev-item"><span class="ev-date ' . $e($r['kind']) . '"><b>' . $d->format('j') . '</b><small>' . $e(t('month.s.' . (int) $d->format('n'))) . '</small></span>'
             . '<div><strong>' . $e(loc($r, 'title')) . '</strong>'
             . '<div class="ev-sub">' . (int) $r['hijri_day'] . ' ' . $e(t('hijri.' . (int) $r['hijri_month'])) . '</div>'
             . '<div class="ev-when">' . $e($when) . '</div></div></li>';
