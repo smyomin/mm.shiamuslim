@@ -281,3 +281,5 @@ body.admin { background: var(--page); }
 .ev-date small { font-size: .7rem; letter-spacing: .06em; text-transform: uppercase; }
 .ev-list { gap: 10px; }
 .ev-item { padding: 10px; gap: 12px; }
+html[lang="my"] .ev-date { min-width: 74px; }
+html[lang="my"] .ev-date small { font-size: .68rem; letter-spacing: 0; text-transform: none; white-space: nowrap; line-height: 1.5; }

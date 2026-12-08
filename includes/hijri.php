@@ -75,7 +75,7 @@ function upcoming_panel(array $items): string
         $r = $it['row'];
         $d = $it['date'];
         $when = $it['days'] === 0 ? t('days.today') : ($it['days'] === 1 ? t('days.tomorrow') : sprintf(t('days.in'), $it['days']));
-        $h .= '<li class="ev-item"><span class="ev-date ' . $e($r['kind']) . '"><b>' . $d->format('j') . '</b><small>' . $e(t('month.s.' . (int) $d->format('n'))) . '</small></span>'
+        $h .= '<li class="ev-item"><span class="ev-date ' . $e($r['kind']) . '"><b>' . $d->format('j') . '</b><small>' . $e(t((($GLOBALS['lang'] ?? 'en') === 'my' ? 'month.' : 'month.s.') . (int) $d->format('n'))) . '</small></span>'
             . '<div><strong>' . $e(loc($r, 'title')) . '</strong>'
             . '<div class="ev-sub">' . (int) $r['hijri_day'] . ' ' . $e(t('hijri.' . (int) $r['hijri_month'])) . '</div>'
             . '<div class="ev-when">' . $e($when) . '</div></div></li>';
