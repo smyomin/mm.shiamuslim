@@ -5,6 +5,7 @@ function admin_head(string $title, ?array $user = null, string $active = ''): vo
     $GLOBALS['admin_has_shell'] = $user !== null;
     $nav = [
         'dashboard' => ['/admin/', 'grid', 'Dashboard', true],
+        'events'    => ['/admin/events', 'calendar', 'Events', true],
         'members'   => ['#', 'users', 'Members', false],
         'stats'     => ['#', 'chart', 'Statistics', false],
         'admins'    => ['#', 'shield', 'Administration', false],

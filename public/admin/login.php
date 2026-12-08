@@ -22,7 +22,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $row = $st->fetch();
         $hash = $row['password_hash'] ?? password_hash(bin2hex(random_bytes(8)), PASSWORD_DEFAULT);
 
-        if (password_verify($pass, $hash) && $row) {
+        if (password_verify($pass, $hash) && $row && (int) $row['is_active'] === 1) {
             session_regenerate_id(true);
             $_SESSION['admin_id'] = (int) $row['id'];
             $_SESSION['started'] = $_SESSION['last_seen'] = time();

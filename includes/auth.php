@@ -39,7 +39,7 @@ function admin_user(): ?array
     if (empty($_SESSION['admin_id'])) {
         return null;
     }
-    $st = db()->prepare('SELECT id, username FROM admins WHERE id = ?');
+    $st = db()->prepare('SELECT id, username, role, masjid_id, bargah_id FROM admins WHERE id = ? AND is_active = 1');
     $st->execute([$_SESSION['admin_id']]);
     return $st->fetch() ?: null;
 }
@@ -85,4 +85,23 @@ function login_blocked(string $user): bool
     $st = db()->prepare('SELECT COUNT(*) FROM login_attempts WHERE username = ? AND attempted_at > (NOW() - INTERVAL 15 MINUTE)');
     $st->execute([$user]);
     return (int) $st->fetchColumn() >= 10;
+}
+function require_master(): array
+{
+    $u = require_admin();
+    if (($u['role'] ?? '') !== 'master') {
+        http_response_code(403);
+        exit('You do not have access to this page.');
+    }
+    return $u;
+}
+
+function log_action(?int $adminId, string $action, string $detail = ''): void
+{
+    try {
+        db()->prepare('INSERT INTO admin_log (admin_id, action, detail) VALUES (?, ?, ?)')
+            ->execute([$adminId, $action, substr($detail, 0, 255)]);
+    } catch (Throwable $e) {
+        // Logging must never break a page.
+    }
 }
